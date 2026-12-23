@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Два учебных примера PROJECT.SPEEDUP. Сверьте заказ со складом и разберите остановку прокатного стана.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Учебная смена · PROJECT.SPEEDUP</title>
+  <link rel="icon" type="image/png" href="cube.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="examples.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="https://github.com/projectspeedup" aria-label="Открыть профиль PROJECT.SPEEDUP на GitHub"><img src="brand.svg" alt="PROJECT.SPEEDUP" width="204" height="54"></a>
+    <span>Учебная смена</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="Учебные ситуации">
+    <a href="#order" id="go-order" aria-current="page"><span>01</span> Заказ и склад</a>
+    <a href="#stop" id="go-stop"><span>02</span> Простой стана</a>
+  </nav>
+  <noscript>Для пересчёта включите JavaScript. Описание обоих примеров есть <a href="https://github.com/projectspeedup">на странице организации</a>.</noscript>
+  <section id="order-example" aria-labelledby="order-title">
+    <h1 id="order-title">Сколько тонн добавить в план?</h1>
+    <p class="intro">Клиент заказал 20 т. Уже отгрузили 8 т. На складе есть 7 т, в работе ещё 3 т. Проверьте, какая часть склада относится к этому заказу.</p>
+    <div class="screen" id="order-screen">
+      <div class="caption"><strong>Заказ У-017 <span class="dim">·</span> Круг 18 мм</strong><span class="mode">Учебный пример</span></div>
+      <div class="figures" aria-live="polite" aria-atomic="true">
+        <div><div class="metric">Отгрузить</div><b>12 т</b></div>
+        <div><div class="metric">Изготовить</div><b id="make">5 т</b></div>
+        <div class="accent"><div class="metric">Запустить</div><b id="launch">2 т</b></div>
+      </div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="legend">
+        <div><i class="sent"></i>Отгружено <strong>8 т</strong></div>
+        <div><i class="ready" id="stock-key"></i><span id="stock-name">Под заказ</span> <strong id="available">7 т</strong></div>
+        <div><i class="wip"></i>В работе <strong>3 т</strong></div>
+        <div><i class="start" id="new-key"></i><span id="new-name">К запуску</span> <strong id="additional">2 т</strong></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div>
+        <h2>Измените резерв склада</h2>
+        <label for="reserve">Сколько из 7 т выделили другому заказу?</label>
+        <div class="chooser">
+          <button class="step" id="less" aria-label="Уменьшить резерв на тонну">−</button>
+          <input type="range" min="0" max="7" step="1" value="0" id="reserve">
+          <button class="step" id="more" aria-label="Увеличить резерв на тонну">+</button>
+          <output for="reserve" id="reserved">0 т</output>
+        </div>
+        <div class="shortcuts"><button class="soft" id="two">Выделить 2 т другому заказу</button></div>
+        <label class="check"><input id="uncertain" type="checkbox">Склад ещё не подтвердил резерв</label>
+      </div>
+      <div class="response" aria-live="polite" aria-atomic="true">
+        <div class="tag">Решение для смены</div>
+        <h2 id="result">Дополнительно запустить 2 т</h2>
+        <p id="math">Из 12 т вычитаем 7 т со склада и 3 т в работе. Если передать в цех все 12 т, в задании окажется 10 лишних тонн.</p>
+      </div>
+    </div>
+    <p class="note">Одна позиция, вес в готовой продукции. Склад и выпуск в работе не пересекаются. Для примера выход годного принят за 100%. Перед запуском мастер проверяет фактический выход и наличие партий в пути.</p>
+    <div class="actions"><button class="reset" id="clear-order">Сбросить пример</button><a href="#stop">Разобрать простой стана →</a></div>
+  </section>
+  <section id="stop-example" aria-labelledby="stop-title" hidden>
+    <h1 id="stop-title">Почему стан стоял 18 минут?</h1>
+    <p class="intro">По сигналу оборудования видны начало и конец остановки. Мастер уточняет причину с телефона или планшета. Попробуйте сделать это за него на учебном примере.</p>
+    <div class="screen" id="stop-screen">
+      <div class="caption"><strong>Прокатный стан <span class="dim">·</span> Смена 1</strong><span class="mode">Учебный пример</span></div>
+      <div class="figures">
+        <div><div class="metric">Остановка</div><b>10:14</b></div>
+        <div><div class="metric">Пуск</div><b>10:32</b></div>
+        <div class="accent"><div class="metric">Простой</div><b id="duration">18 мин</b></div>
+      </div>
+      <div class="track" aria-hidden="true">
+        <span>Работа</span><span>Остановка</span><span>Работа</span>
+        <svg width="100%" height="100%" viewBox="0 0 600 80" preserveAspectRatio="none">
+          <path d="M0 16H140M320 16H600" stroke="#bfcbd6" stroke-width="4" fill="none"/>
+          <path d="M140 14V65H320V14" fill="none" stroke="#ff713f" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="axis" aria-hidden="true"><span>10:00</span><span>10:14</span><span>10:32</span><span>11:00</span></div>
+    </div>
+    <div class="controls second">
+      <div>
+        <h2>Выберите причину остановки</h2>
+        <p>Попробуйте разные причины и сравните действия после записи. При обновлении страницы учебный журнал очистится.</p>
+        <fieldset><legend>Причина остановки</legend>
+          <label><input type="radio" name="cause" value="Ожидание заготовки">Ожидание заготовки</label>
+          <label><input type="radio" name="cause" value="Переналадка">Переналадка</label>
+          <label><input type="radio" name="cause" value="Осмотр оборудования">Осмотр оборудования</label>
+        </fieldset>
+        <button class="save" id="record" disabled>Внести в учебный журнал</button>
+      </div>
+      <div class="response" aria-live="polite" aria-atomic="true">
+        <div class="tag">Журнал смены</div>
+        <h2>10:14–10:32 · 18 мин</h2>
+        <p class="cause" id="reason">Мастер ещё не указал причину</p>
+        <p id="effect">В журнале есть только время остановки. Выберите причину и подтвердите запись.</p>
+      </div>
+    </div>
+    <p class="note">18 минут простоя не означают, что отгрузка опоздает на 18 минут. Для оценки задержки нужны сменное задание, остаток по заказу и доступное время до отгрузки.</p>
+    <div class="actions"><button class="reset" id="clear-stop">Сбросить пример</button><a href="#order">Сверить заказ и склад →</a></div>
+  </section>
+</main>
+<footer class="wrap"><a href="https://github.com/projectspeedup">← PROJECT.SPEEDUP на GitHub</a><span>Данные вымышлены. Расчёты выполняются в браузере.</span></footer>
+</body>
+</html>
