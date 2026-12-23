@@ -1,4 +1,4 @@
-[![PROJECT.SPEEDUP — ИИ-офис для производства. Держим темп до отгрузки.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/cover.png)](https://github.com/projectspeedup/.github/blob/main/profile/offer.pdf)
+[![PROJECT.SPEEDUP — ИИ-офис для производства. Держим темп до отгрузки.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/cover.png?v=cube)](https://github.com/projectspeedup/.github/blob/main/profile/offer.pdf)
 
 ## Сколько ещё нужно произвести, чтобы отгрузить заказ?
 
