@@ -1,4 +1,4 @@
-[![PROJECT.SPEEDUP — ИИ-офис для вашего бизнеса. Видим, где заказ теряет время.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/cover.png?v=six)](https://github.com/projectspeedup/.github/blob/main/profile/offer.pdf)
+[![PROJECT.SPEEDUP — ИИ-офис для вашего бизнеса. Видим, где заказ теряет время.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/cover.png?v=arrows2412)](https://github.com/projectspeedup/.github/blob/main/profile/offer.pdf)
 
 [01 Машинное зрение](https://projectspeedup.github.io/.github/#vision) · [02 Заказ и склад](https://projectspeedup.github.io/.github/#order) · [03 Простои](https://projectspeedup.github.io/.github/#stop) · [04 Дашборд руководителя](https://projectspeedup.github.io/.github/#dashboard) · [05 Планирование](https://projectspeedup.github.io/.github/#plan) · [06 Логистика](https://projectspeedup.github.io/.github/#logistics)
 
