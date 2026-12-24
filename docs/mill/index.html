@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../cube.png"><meta name="description" content="Интерактивная 3D-модель прокатного стана. Проследите путь металла от нагревательной печи до упаковки и рассмотрите работу клети ТРИО.">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../mark.svg"><meta name="description" content="Интерактивная 3D-модель прокатного стана. Проследите путь металла от нагревательной печи до упаковки и рассмотрите работу клети ТРИО.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>3D-модель прокатного стана 300 · PROJECT.SPEEDUP</title>
@@ -48,8 +48,68 @@ aside{background:#172c3a;color:#e7eef1;border-right:0;padding:24px 18px 16px;gap
 @media(max-width:650px){header{padding:9px 12px;min-height:64px}.mill-brand img{width:128px}.header-title{gap:6px}.header-title h1{font-size:19px}.header-title small{display:none}.mill-back{font-size:13px}}
 @media(max-width:390px){.mill-brand img{width:110px}.header-title h1{font-size:16px}.mill-back{font-size:12px}}
 @media(max-width:340px){.header-title h1{display:none}}
+
+/* На телефоне все участки остаются видны без горизонтальной прокрутки. */
+.mill-brand img{margin:0}
+.tour button,.bottom-note,.notice,#zoom-help,.demo-warning{font-size:12px}
+.bottom-note{color:#455c6b}
+.tour button{min-height:36px}
+#demo-panel,#card{bottom:112px}
+@media(max-width:1100px){
+  .tour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .tour button{padding:6px 2px;justify-content:center;line-height:1.2}
+  .tour button+button::before{display:none}
+  .tour button:last-child{grid-column:span 2}
+  #card,#demo-panel{bottom:156px}
+  .bottom-note{gap:6px;line-height:1.35}
+  .bottom{padding:8px}
+}
+@media(max-width:760px){
+  .bottom-note{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:6px}
+  .bottom-note span:first-child{max-width:none}
+  .bottom-note .scale{font-size:12px;white-space:nowrap}
+  .tour{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tour button{grid-column:span 2;min-height:38px;background:#e9eff2;font-size:13px}
+  .tour button:nth-child(4),.tour button:nth-child(5){grid-column:span 3}
+  .tour button:nth-child(6),.tour button:nth-child(7){grid-column:span 3}
+  .toolbar button,.toolbar #demo-toggle,.toolbar #zoom-area{font-size:12px;min-height:33px;padding:6px 8px}
+  .header-title h1{font-size:16px}
+  .mill-back{font-size:13px}
+  .bottom{padding:7px 9px}
+  #card,#demo-panel{bottom:190px;max-height:calc(100% - 202px);overflow:auto}
+  #demo-panel .demo-warning,#card p,.card-actions button,.demo-controls button{font-size:13px}
+  .bottom-note .mouse-tips{display:none}
+}
+@media(min-width:761px){.touch-tips{display:none}}
+@media(max-width:380px){
+  .header-title h1{display:none}
+  .tour button{font-size:12px}
+  .toolbar button,.toolbar #demo-toggle,.toolbar #zoom-area{padding:5px}
+  .bottom-note{font-size:12px}
+}
+@media(max-width:1100px){
+  .stage:has(#demo-panel:not([hidden])) .bottom,
+  .stage:has(#card:not([hidden])) .bottom{visibility:hidden;height:0;overflow:hidden;padding:0;border:0}
+  .stage #card,.stage #demo-panel{bottom:10px;max-height:calc(100% - 120px);overflow:auto}
+}
+@media(max-width:760px){
+  .stage:has(#demo-panel:not([hidden])) .toolbar,
+  .stage:has(#card:not([hidden])) .toolbar{visibility:hidden;overflow:hidden;height:0}
+  .stage #card,.stage #demo-panel{max-height:55%;bottom:8px}
+  .demo-head{position:sticky;top:-12px;background:#fcfdfd;z-index:1}
+  #demo-panel button{min-height:34px}
+  #demo-panel .demo-head button{height:34px}
+  .stage #demo-panel{padding:8px 12px}
+  .stage .demo-select{margin:5px 0}
+  .stage #demo-stage{min-height:0}
+  .stage .demo-head{padding-bottom:2px}
+  .stage .demo-foot{margin-top:6px;padding-top:5px}
+}
+@media(max-height:550px) and (max-width:1100px){
+  .stage #demo-panel,.stage #card{max-height:45%}
+}
 </style></head><body>
-<header><div class="header-title"><a class="mill-brand" href="https://github.com/projectspeedup" aria-label="Портфолио PROJECT.SPEEDUP"><img src="../brand.svg" alt="PROJECT.SPEEDUP" width="178" height="47"></a><div><h1>СТАН <span>300</span></h1><small>Прокатная линия · объёмная реконструкция</small></div></div><div class="header-meta"><span>МОДЕЛЬ ОБОРУДОВАНИЯ</span><strong>62 узла <b>·</b> 12 клетей + ТРИО</strong></div><a class="mill-back" href="../?v=mill07#stop">К примерам</a></header>
+<header><div class="header-title"><a class="mill-brand" href="../#projects" aria-label="Все проекты PROJECT.SPEEDUP"><img src="../brand.svg?v=arrows" alt="PROJECT.SPEEDUP" width="178" height="38"></a><div><h1>СТАН <span>300</span></h1><small>Прокатная линия · объёмная реконструкция</small></div></div><div class="header-meta"><span>МОДЕЛЬ ОБОРУДОВАНИЯ</span><strong>62 узла <b>·</b> 12 клетей + ТРИО</strong></div><a class="mill-back" href="../#portfolio">К проекту</a></header>
 <main class="workspace"><aside id="sidebar"><div><div class="eyebrow">Навигатор оборудования</div><div class="side-title">От заготовки<br>до готового проката</div></div><input id="search" class="find" type="search" placeholder="Найти узел или номер…" aria-label="Найти оборудование"><div id="list"></div><div class="side-note">Высоты и детали оборудования показаны условно.</div></aside>
 <section class="stage" aria-label="Интерактивная трёхмерная модель прокатного стана"><div id="view"></div><div id="labels"></div><div id="zoom-rect" aria-hidden="true" hidden></div><div class="toolbar"><div class="views"><button id="home" aria-label="Показать весь стан" title="Вернуть исходный ракурс · Home">Общий вид</button><button id="top">Сверху</button><button id="side">Сбоку</button><button id="mobile-list" aria-label="Открыть список оборудования">Узлы</button></div><div class="layers"><button id="context" aria-pressed="true">Территория</button><button id="names" aria-pressed="true">Подписи</button></div><div class="zoom-tools" role="group" aria-label="Увеличение оборудования"><button id="zoom-area" aria-pressed="false" aria-describedby="zoom-help" title="Обведите мышью или пальцем участок модели. Esc — отмена.">Увеличить участок</button><button id="zoom-in" aria-label="Приблизить модель" title="Приблизить · +">+</button><button id="zoom-out" aria-label="Отдалить модель" title="Отдалить · −">−</button><button id="demo-toggle" aria-expanded="false" aria-controls="demo-panel">Работа стана</button><button id="restore-all" hidden>Вернуть все узлы</button><span id="zoom-help" role="status" aria-live="polite"></span></div></div>
 <div id="compass" aria-hidden="true">3D</div><div class="notice">Плановая компоновка сохранена.<br>Высоты и внешний вид — реконструкция.</div><article id="card" aria-live="polite" hidden><button class="close" aria-label="Закрыть описание">×</button><div class="eyebrow" id="card-id"></div><h2 id="card-title"></h2><p id="card-text"></p><div class="card-actions"><button id="focus">Рассмотреть узел</button><button id="isolate">Только этот узел</button></div></article><div id="toast" role="status"></div>
@@ -62,7 +122,7 @@ aside{background:#172c3a;color:#e7eef1;border-right:0;padding:24px 18px 16px;gap
 <div class="demo-foot"><label id="demo-follow-label"><input id="demo-follow" type="checkbox"> Камера следует за этапом</label><button id="demo-reset">В начало</button></div>
 <p id="demo-note"></p><div class="demo-warning">Учебная схема · скорости и переходы условные</div>
 </section>
-<div class="bottom"><nav class="tour" aria-label="Участки стана"><button data-zone="all" class="active">Весь стан</button><button data-zone="heat"><span class="dot" style="--dot:#b56237"></span>Нагрев</button><button data-zone="rough"><span class="dot" style="--dot:#437a8a"></span>ТРИО</button><button data-zone="roll"><span class="dot" style="--dot:#377f8d"></span>Клети 1–6</button><button data-zone="finish"><span class="dot" style="--dot:#315c7f"></span>Клети 7–12</button><button data-zone="cool"><span class="dot" style="--dot:#538c88"></span>Охлаждение</button><button data-zone="pack"><span class="dot" style="--dot:#7b7c96"></span>Отделка</button></nav><div class="bottom-note"><span>Колесо — масштаб у курсора · Дважды по узлу — ближе · Два пальца — масштаб и сдвиг</span><span class="scale" id="scale">1 единица = 1 м</span></div></div><div id="loading" class="loading"><strong>Собираю модель стана…</strong><p>Печь → клети → охлаждение → упаковка</p></div></section></main>
+<div class="bottom"><nav class="tour" aria-label="Участки стана"><button data-zone="all" class="active">Весь стан</button><button data-zone="heat"><span class="dot" style="--dot:#b56237"></span>Нагрев</button><button data-zone="rough"><span class="dot" style="--dot:#437a8a"></span>ТРИО</button><button data-zone="roll"><span class="dot" style="--dot:#377f8d"></span>Клети 1–6</button><button data-zone="finish"><span class="dot" style="--dot:#315c7f"></span>Клети 7–12</button><button data-zone="cool"><span class="dot" style="--dot:#538c88"></span>Охлаждение</button><button data-zone="pack"><span class="dot" style="--dot:#7b7c96"></span>Отделка</button></nav><div class="bottom-note"><span class="mouse-tips">Колесо — масштаб · Двойной щелчок — ближе · Два пальца — масштаб и сдвиг</span><span class="touch-tips">Два пальца — масштаб и сдвиг</span><span class="scale" id="scale">1 единица = 1 м</span></div></div><div id="loading" class="loading"><strong>Собираю модель стана…</strong><p>Печь → клети → охлаждение → упаковка</p></div></section></main>
 
 
 <script src="viewer.js"></script>

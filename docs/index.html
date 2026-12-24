@@ -3,37 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="PROJECT.SPEEDUP. Семь примеров для производства. Сверка заказа, контроль качества и интерактивная 3D-модель прокатного стана.">
+  <meta name="description" content="PROJECT.SPEEDUP. Цифровизация прокатного производства. Учёт простоев, 3D-модель линии, планирование и контроль качества. Проекты Александра Трушина.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>ИИ-офис для вашего бизнеса · PROJECT.SPEEDUP</title>
-  <link rel="icon" type="image/png" href="cube.png">
-  <link rel="stylesheet" href="style.css?v=mill07">
+  <title>Цифровые решения для производства · PROJECT.SPEEDUP</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css?v=production1">
   <script src="shift-data.js" defer></script>
-  <script src="examples.js?v=machine02" defer></script>
+  <script src="examples.js?v=production1" defer></script>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <a class="brand" href="https://github.com/projectspeedup" aria-label="Открыть профиль PROJECT.SPEEDUP на GitHub"><img src="brand.svg" alt="PROJECT.SPEEDUP" width="204" height="54"></a>
-    <span>ИИ-офис для вашего бизнеса</span>
+    <a class="brand" href="#portfolio" aria-label="Главная страница PROJECT.SPEEDUP"><img src="brand.svg?v=arrows" alt="PROJECT.SPEEDUP" width="204" height="43"></a>
+    <a class="top-projects" href="#projects">Все проекты</a>
+    <a class="top-contact" href="mailto:projectspeedup@gmail.com">Написать Александру</a>
   </div>
 </header>
 <main class="wrap">
-  <nav aria-label="Ситуации на производстве">
-    <a href="#vision" id="go-vision" aria-current="page"><span>01</span> Машинное зрение</a>
-    <a href="#order" id="go-order"><span>02</span> Заказ и склад</a>
-    <a href="#stop" id="go-stop"><span>03</span> Простой</a>
-    <a href="#dashboard" id="go-dashboard"><span>04</span> Дашборд руководителя</a>
-    <a href="#plan" id="go-plan"><span>05</span> Планирование производства</a>
-    <a href="#logistics" id="go-logistics"><span>06</span> Производственная логистика</a>
-    <a class="mill-link" href="mill/"><span>07</span> 3D-модель прокатного стана</a>
+  <section id="portfolio-example" aria-labelledby="portfolio-title">
+    <div class="feature">
+      <div class="feature-copy">
+        <p class="field-label">Проект в металлургии</p>
+        <h1 id="portfolio-title">Цифровизация прокатного производства</h1>
+        <p class="lead">Учёт простоев работает на прокатном стане. Система фиксирует время остановки, мастер уточняет причину. Руководитель видит, на что ушло время смены.</p>
+        <div class="feature-links"><a class="primary-link" href="#stop">Разобрать простой</a><a href="mill/">Стан в 3D →</a></div>
+      </div>
+      <a class="mill-figure" href="mill/" aria-label="Открыть 3D-модель прокатного стана">
+        <img src="mill.webp" width="1920" height="810" alt="Привод прокатной клети в интерактивной модели">
+        <span>3D-модель · 62 узла <b aria-hidden="true">↗</b></span>
+      </a>
+    </div>
+    <div class="founder">
+      <strong>Александр Трушин<small>Основатель PROJECT.SPEEDUP</small></strong>
+      <p>Руководил продажами в металлургии и запускал производственное направление с нуля. Для каждого проекта собираю команду разработчиков и отраслевых специалистов.</p>
+    </div>
+    <section class="process" aria-labelledby="flow-title">
+      <h2 id="flow-title">Как разбирают остановку</h2>
+      <p>Учебный пример из сменного журнала. Время и причины условные.</p>
+      <ol class="sequence-list">
+        <li><strong>10:14</strong><h3>Стан остановился</h3><p>По сигналам оборудования система отмечает начало простоя.</p></li>
+        <li><strong>10:32</strong><h3>Прокатка возобновилась</h3><p>Система закрывает интервал. Мастер выбирает причину и подтверждает запись.</p></li>
+        <li><strong>18 минут</strong><h3>В журнале смены</h3><p>Руководитель видит длительность и причину. Если ждали заготовку, диспетчер сверяет время подачи.</p></li>
+      </ol>
+      <div class="feature-links"><a href="#stop">Заполнить журнал →</a><a href="#dashboard">Сравнить смены →</a></div>
+      <p class="next-check"><strong>Что ещё можно проверить на линии</strong> — смогут ли камеры заметить сбой прокатки и подсчитать выход готовой продукции. Для этого нужны испытания. В <a href="#vision">прототипе машинного зрения</a> показаны примеры контроля деталей и сборки.</p>
+    </section>
+    <section class="catalog" aria-labelledby="projects">
+      <h2 id="projects" tabindex="-1">Проекты и примеры</h2>
+      <p>Откройте задачу, чтобы проверить решение на учебных данных.</p>
+      <div class="case-list">
+        <a href="#stop"><span class="case-n">01</span><div><h3>Учёт простоев</h3><p>Какую остановку разобрать на планёрке и что проверить мастеру?</p></div><span class="state in-use">Внедрено</span></a>
+        <a href="mill/"><span class="case-n">02</span><div><h3>Прокатный стан в 3D</h3><p>Проследите путь металла от печи до отделки и рассмотрите проходы между валками.</p></div><span class="state">Готовая модель</span></a>
+        <a href="#order"><span class="case-n">03</span><div><h3>Заказ и склад</h3><p>Клиент ждёт 12 т. На складе 7 т, ещё 3 т в работе. Сколько включить в сменное задание?</p></div><span class="state">Пример расчёта</span></a>
+        <a href="#dashboard"><span class="case-n">04</span><div><h3>Сводка руководителя</h3><p>Сравните план и выпуск по часам. Найдите момент, когда смена начала отставать.</p></div><span class="state">Пример отчёта</span></a>
+        <a href="#plan"><span class="case-n">05</span><div><h3>Планирование производства</h3><p>Измените очередь из трёх партий и проверьте, какие заказы успеют к сроку.</p></div><span class="state">Прототип</span></a>
+        <a href="#logistics"><span class="case-n">06</span><div><h3>Производственная логистика</h3><p>Найдите, где ждёт партия проката или каких деталей не хватает на сборке.</p></div><span class="state">Прототип</span></a>
+        <a href="#vision"><span class="case-n">07</span><div><h3>Машинное зрение</h3><p>Проверьте поверхность детали, комплектность сборки, порядок операций и размеры.</p></div><span class="state">Прототип</span></a>
+      </div>
+    </section>
+  </section>
+  <nav aria-label="Ситуации на производстве" id="examples-nav" hidden>
+    <a href="#stop" id="go-stop"><span>01</span> Учёт простоев</a>
+    <a href="mill/" class="mill-link"><span>02</span> Стан в 3D ↗</a>
+    <a href="#order" id="go-order"><span>03</span> Заказ и склад</a>
+    <a href="#dashboard" id="go-dashboard"><span>04</span> Сводка смены</a>
+    <a href="#plan" id="go-plan"><span>05</span> Планирование</a>
+    <a href="#logistics" id="go-logistics"><span>06</span> Логистика</a>
+    <a href="#vision" id="go-vision"><span>07</span> Машинное зрение</a>
   </nav>
-  <noscript>Для пересчёта включите JavaScript. Описание сценариев есть <a href="https://github.com/projectspeedup">на странице организации</a>.</noscript>
-  <section id="vision-example" aria-labelledby="vision-title">
+  <p class="example-status" id="example-status" hidden></p>
+  <section hidden id="vision-example" aria-labelledby="vision-title">
 <div class="machineHero">
 <div class="machineText">
-<div class="machineKicker">Предложение для промышленных предприятий</div>
+<div class="machineKicker">Контроль качества</div>
 <h1 id="vision-title">Машинное зрение<br>в машиностроении</h1>
 <p>Контроль качества продукции<br>и производственных операций</p>
 <div class="machineKicker">Направления внедрения</div>
@@ -125,7 +168,7 @@
   </section>
   <section id="stop-example" aria-labelledby="stop-title" hidden>
     <h1 id="stop-title">Почему оборудование простаивало 18 минут?</h1>
-    <p class="intro">Система зафиксировала остановку с 10:14 до 10:32. Мастер указывает причину с телефона или планшета. Выберите причину, чтобы увидеть, что проверить дальше.</p>
+    <p class="intro">Система зафиксировала остановку с 10:14 до 10:32. Мастер указывает причину с телефона или планшета. Выберите причину и нажмите «Внести в журнал смены». Появится подсказка, что проверить дальше.</p>
     <div class="screen" id="stop-screen">
       <div class="caption"><strong>Участок 1 <span class="dim">·</span> Смена 1</strong></div>
       <div class="figures">
@@ -161,10 +204,10 @@
       </div>
     </div>
     <p class="note">18 минут простоя не означают, что отгрузка опоздает на 18 минут. Для оценки задержки нужны сменное задание, остаток по заказу и доступное время до отгрузки.</p>
-    <div class="actions"><button class="reset" id="clear-stop">Сбросить пример</button><a href="#order">Сверить заказ и склад →</a></div>
+    <div class="actions"><button class="reset" id="clear-stop">Сбросить пример</button><a href="mill/">Посмотреть стан в 3D →</a><a href="#dashboard">Сравнить смены →</a><a href="#order">Сверить заказ и склад →</a></div>
   </section>
   <section id="dashboard-example" hidden aria-labelledby="dashboard-title">
-<h1 id="dashboard-title">Дашборд руководителя</h1><p class="intro">Как менялся выпуск по часам и сколько времени заняли остановки? Сравните две смены.</p>
+<h1 id="dashboard-title">Сводка руководителя</h1><p class="intro">Как менялся выпуск по часам и сколько времени заняли остановки? Сравните две смены.</p>
 <div class="panel">
 <div class="headrow"><strong>Выпуск с начала смены, т</strong><select id="shift" aria-label="Смена"><option value="1">Смена 1 · 08–16</option><option value="2">Смена 2 · 16–24</option></select></div>
 <div class="numbers" id="stats"></div>
@@ -238,10 +281,11 @@
 </div>
 </section>
 
+  <a href="#projects" id="back-projects" hidden>← Все проекты</a>
   <aside class="contact" aria-labelledby="contact-title">
     <div>
       <h2 id="contact-title">Обсудим вашу задачу за 25 минут</h2>
-      <p>На первой встрече расскажите, где расходятся данные или как вы учитываете простои. Файлы и названия клиентов не нужны.</p>
+      <p>Опишите ситуацию своими словами. Можно начать с одной остановки линии, спорного заказа или задачи контроля качества. Файлы и названия клиентов не нужны.</p>
     </div>
     <div class="contact-links">
       <a class="email" href="mailto:projectspeedup@gmail.com?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8">projectspeedup@gmail.com</a>
@@ -249,6 +293,6 @@
     </div>
   </aside>
 </main>
-<footer class="wrap"><a href="https://github.com/projectspeedup">← PROJECT.SPEEDUP на GitHub</a><span>Данные вымышлены. Расчёты выполняются в браузере.</span></footer>
+<footer class="wrap"><a href="https://github.com/projectspeedup">← PROJECT.SPEEDUP на GitHub</a><span>В примерах используются учебные данные.</span></footer>
 </body>
 </html>

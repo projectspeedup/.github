@@ -81,18 +81,39 @@ byId('clear-stop').onclick = () => {
   confirmed = '';
   selectCause();
 };
-const views=['vision','order','stop','dashboard','plan','logistics'];
+const views = {
+  stop: 'Внедрено на производстве · Учебный журнал',
+  order: 'Пример расчёта · Учебные данные',
+  dashboard: 'Пример отчёта · Учебные данные',
+  plan: 'Интерактивный прототип · Учебные данные',
+  logistics: 'Интерактивный прототип · Учебные данные',
+  vision: 'Интерактивный прототип · Иллюстрации и тестовые данные'
+};
+const checks = new Map([['#assembly','assembly'],['#surface-check','case01'],['#sequence','sequence'],['#geometry','geometry']]);
 function show(){
-  const active=views.includes(location.hash.slice(1))?location.hash.slice(1):'vision';
-  for(const id of views){
-    byId(id+'-example').hidden=id!==active;
-    const link=byId('go-'+id);
-    if(id===active) link.setAttribute('aria-current','page');
+  const check = checks.get(location.hash);
+  const active = check ? 'vision' : location.hash.slice(1);
+  const example = Object.hasOwn(views,active);
+  byId('portfolio-example').hidden = example;
+  byId('examples-nav').hidden = !example;
+  byId('back-projects').hidden = !example;
+  byId('example-status').hidden = !example;
+  byId('example-status').textContent = example ? views[active] : '';
+  for(const id of Object.keys(views)){
+    byId(id+'-example').hidden = id !== active;
+    const link = byId('go-'+id);
+    if(id === active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  document.title=byId('go-'+active).textContent.slice(3)+' · PROJECT.SPEEDUP';
-  const section = new Map([['#assembly','assembly'],['#surface-check','case01'],['#sequence','sequence'],['#geometry','geometry']]).get(location.hash);
-  if(section) byId(section).scrollIntoView(); else window.scrollTo(0,0);
+  const title = example ? byId('go-'+active).textContent.slice(3).trim() : 'Цифровые решения для производства';
+  document.title = title+' · PROJECT.SPEEDUP';
+  const topic = example ? title : 'Производственная задача';
+  for(const link of document.querySelectorAll('a[href^="mailto:"]')){
+    link.href = 'mailto:projectspeedup@gmail.com?subject='+encodeURIComponent('PROJECT.SPEEDUP — '+topic);
+  }
+  const anchor = check || (active === 'projects' && 'projects');
+  if(anchor) byId(anchor).scrollIntoView();
+  else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);
 calculate();
