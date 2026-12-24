@@ -2,19 +2,18 @@
 
 [01 Машинное зрение](https://projectspeedup.github.io/.github/#vision) · [02 Заказ и склад](https://projectspeedup.github.io/.github/#order) · [03 Простои](https://projectspeedup.github.io/.github/#stop) · [04 Дашборд руководителя](https://projectspeedup.github.io/.github/#dashboard) · [05 Планирование](https://projectspeedup.github.io/.github/#plan) · [06 Логистика](https://projectspeedup.github.io/.github/#logistics)
 
-## 01 · Машинное зрение
+[![Машинное зрение в машиностроении. Контроль качества продукции и производственных операций](https://raw.githubusercontent.com/projectspeedup/.github/main/docs/machine.webp)](https://projectspeedup.github.io/.github/#vision)
 
-**Реализовали интерактивный прототип для прокатного производства и машиностроения.** В одном окне мастер сверяет выпуск, а контролёр разбирает спорные кадры и фиксирует решение.
+**[Открыть интерактивный прототип →](https://projectspeedup.github.io/.github/#vision)**
 
-[![Пять участков прокатной линии и четыре вида повреждений деталей](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/vision-case.jpg)](https://projectspeedup.github.io/.github/#vision)
+В одном интерфейсе собрали четыре задачи контроля. Выберите, что проверить.
 
-**Прокат арматуры.** На участке резки камера насчитала 124 прутка, контроллер зарегистрировал 125. В прототипе можно пройти от выдачи заготовки до укладки и увидеть, где нужна проверка записи.
+- [Поверхность деталей](https://projectspeedup.github.io/.github/#surface-check) — рассмотреть царапину, заусенец, скол или трещину и записать решение контролёра.
+- [Комплектность сборки](https://projectspeedup.github.io/.github/#assembly) — проверить крепёж и положение уплотнения на фланце.
+- [Последовательность операций](https://projectspeedup.github.io/.github/#sequence) — найти пропущенное подтверждение закрепления заготовки.
+- [Геометрия и размеры](https://projectspeedup.github.io/.github/#geometry) — сравнить диаметр отверстия с границами допуска.
 
-**Машиностроение.** На деталях показали царапину, заусенец, скол и трещину. Для сборки фланца добавили проверку шайбы, уплотнительного кольца и болта.
-
-**[Открыть проект →](https://projectspeedup.github.io/.github/#vision)** · [Проверить сборку фланца](https://projectspeedup.github.io/.github/#assembly)
-
-Использованы иллюстрации и тестовые сигналы. Подключение к линии и замеры точности входят в следующий этап.
+В прототипе использованы иллюстрации и тестовые данные.
 
 ## Клиент ждёт 12 тонн. Почему запускаем только 2?
 

@@ -8,9 +8,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>ИИ-офис для вашего бизнеса · PROJECT.SPEEDUP</title>
   <link rel="icon" type="image/png" href="cube.png">
-  <link rel="stylesheet" href="style.css?v=case01">
+  <link rel="stylesheet" href="style.css?v=machine02">
   <script src="shift-data.js" defer></script>
-  <script src="examples.js?v=case01" defer></script>
+  <script src="examples.js?v=machine02" defer></script>
 </head>
 <body>
 <header>
@@ -30,22 +30,27 @@
   </nav>
   <noscript>Для пересчёта включите JavaScript. Описание сценариев есть <a href="https://github.com/projectspeedup">на странице организации</a>.</noscript>
   <section id="vision-example" aria-labelledby="vision-title">
-<h1 id="vision-title">Машинное зрение</h1>
-<p class="intro">Реализованный прототип для металлургии и машиностроения. Выберите участок линии или дефект детали, чтобы разобрать событие.</p>
+<div class="machineHero">
+<div class="machineText">
+<div class="machineKicker">Предложение для промышленных предприятий</div>
+<h1 id="vision-title">Машинное зрение<br>в машиностроении</h1>
+<p>Контроль качества продукции<br>и производственных операций</p>
+<div class="machineKicker">Направления внедрения</div>
+<a href="#surface-check"><small>01</small>Поверхность деталей</a>
+<a href="#assembly"><small>02</small>Комплектность сборки</a>
+<a href="#sequence"><small>03</small>Последовательность операций</a>
+<a href="#geometry"><small>04</small>Геометрия и размеры</a>
+</div><div class="machinePhoto" role="img" aria-label="Иллюстрация машиностроительного цеха"></div></div>
+<p class="note">Интерактивный прототип · Иллюстрации и тестовые данные</p>
 <div id="case01" class="panel">
-<div class="headrow"><strong>Прокат арматуры</strong><span>Сверка с PLC / WinCC · тестовые данные</span></div>
-<div class="casegrid" id="mill"><button><img src="line-0.webp" alt="">Печь</button><button><img src="line-1.webp" alt="">Прокатка</button><button><img src="line-2.webp" alt="">Резка</button><button><img src="line-3.webp" alt="">Укладка</button><button><img src="line-4.webp" alt="">Качество</button>
-</div>
-<div class="numbers" id="counters" aria-live="polite"></div>
-<p id="followup"></p>
-<div class="headrow"><strong>Поверхность деталей</strong><span>После мехобработки · иллюстрации</span></div>
+<div class="headrow"><strong id="surface-check">01 · Поверхность деталей</strong><span>После мехобработки</span></div>
 <div class="casegrid" id="surface"><button><span class="sample"></span>Царапина</button><button><span class="sample"></span>Заусенец</button><button><span class="sample"></span>Скол</button><button><span class="sample"></span>Трещина</button>
 </div></div>
 <div class="advice" aria-live="polite"><h2 id="reviewTitle"></h2><p id="reviewInfo"></p>
 <div id="decisions"><button>Передать в ОТК</button><button>Повторить съёмку</button></div>
 <p id="reviewState"></p></div>
 <details class="caseLog"><summary>Журнал решений за сеанс</summary><ol id="events"></ol></details>
-<h2 id="flange">Комплектность сборки фланца</h2>
+<h2 id="assembly">02 · Комплектность сборки фланца</h2>
 <p class="intro">Выберите один из трёх сигналов, чтобы посмотреть, что проверяет контролёр.</p>
 <div class="panel" id="inspection">
 <div class="headrow"><strong>Контроль качества</strong><span>Моделирование · 1 смена</span></div>
@@ -60,6 +65,22 @@
 </div>
 <div class="advice" aria-live="polite"><h2 id="defect"></h2><p id="check"></p></div>
 <p class="note">На схемах показан фланец в сборе, области отмечены заранее. Показатели условные. На этапе подготовки к испытаниям предстоит проверить распознавание на реальных изделиях и оценить ложные срабатывания.</p>
+
+<div class="machineBlock" id="sequence">
+<h2>03 · Последовательность операций</h2>
+<p>Выберите запись цикла и проверьте, все ли этапы подтверждены.</p>
+<select id="cycle" aria-label="Запись цикла"><option>Цикл 17 · Неполная запись</option><option>Цикл 18 · Полная запись</option></select>
+<ol id="steps"><li>Установка</li><li>Закрепление</li><li>Обработка</li><li>Выгрузка</li></ol>
+<p id="routeResult" aria-live="polite"></p>
+</div>
+<div class="machineBlock" id="geometry">
+<h2>04 · Геометрия и размеры</h2>
+<p>Диаметр отверстия по чертежу — 20,00 ± 0,05 мм. Измените результат измерения.</p>
+<label for="diam">Измерено <strong id="reading"></strong></label>
+<input type="range" id="diam" min="1990" max="2010" value="2007">
+<div class="ticks"><span>19,90</span><span>19,95</span><span>20,00</span><span>20,05</span><span>20,10</span></div>
+<p id="sizeResult" aria-live="polite"></p>
+</div>
 </section>
   <section hidden id="order-example" aria-labelledby="order-title">
     <h1 id="order-title">Какой объём включить в сменное задание?</h1>

@@ -91,7 +91,8 @@ function show(){
     else link.removeAttribute('aria-current');
   }
   document.title=byId('go-'+active).textContent.slice(3)+' · PROJECT.SPEEDUP';
-  if(location.hash==='#assembly') byId('flange').scrollIntoView(); else window.scrollTo(0,0);
+  const section = new Map([['#assembly','assembly'],['#surface-check','case01'],['#sequence','sequence'],['#geometry','geometry']]).get(location.hash);
+  if(section) byId(section).scrollIntoView(); else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);
 calculate();
@@ -326,15 +327,7 @@ byId('boxes').onchange=e=>byId('inspection').classList.toggle('plain',!e.target.
   draw();
 })();
 
-// Fictional observations for independent checkpoints, not a material balance.
 (() => {
- const checkpoints=[
- [32,32,'заготовки','Выдача из печи за смену. Число выходов совпадает с журналом контроллера.'],
- [19,20,'проходы','Проверить момент захвата металла валками и отметку датчика за последние 10 минут.'],
- [124,125,'прутки','Проверить запись последнего реза. Два прутка могли перекрыть друг друга в кадре.'],
- [10,10,'пачки','За смену на холодильнике зарегистрировано десять готовых пачек.'],
- [47,48,'изделия','Сверить партию с архивом изображений. Для одного изделия не хватает кадра.']
- ];
  function group(selector,initial,draw){
    const buttons=[...document.querySelectorAll(selector+' button')];
    buttons.forEach((b,i)=>b.onclick=()=>{
@@ -343,11 +336,6 @@ byId('boxes').onchange=e=>byId('inspection').classList.toggle('plain',!e.target.
    });
    buttons[initial].click();
  }
- group('#mill',2,i=>{
-   const [a,b,unit,detail]=checkpoints[i];
-   byId('counters').innerHTML=['Камера','Контроллер','Расхождение','Единица учёта'].map((key,k)=>'<div>'+key+'<b>'+[a,b,Math.abs(a-b),unit][k]+'</b></div>').join('');
-   byId('followup').textContent=detail;
- });
  const advice=['Проверить глубину следа на плоскости и сравнить её с допуском.','Осмотреть кромку отверстия и проверить, мешает ли выступ сборке.','Сверить повреждённый край с требованиями чертежа.','Передать деталь на дополнительный контроль. Глубину трещины по кадру определить нельзя.'];
  const history=byId('events');
  let selected;
@@ -364,3 +352,20 @@ byId('boxes').onchange=e=>byId('inspection').classList.toggle('plain',!e.target.
    byId('reviewState').textContent='В журнале сеанса — '+history.children.length+'. Запись создана только в браузере.';
  });
 })();
+
+function showCycle(){
+  const missing=byId('cycle').selectedIndex===0;
+  byId('steps').children[1].classList.toggle('missingStep',missing);
+  byId('routeResult').textContent=missing?'Нет подтверждения закрепления заготовки. Проверьте запись и сигнал зажима на оборудовании.':'Все четыре этапа подтверждены в заданном порядке.';
+}
+function compareSize(){
+  const value=byId('diam').valueAsNumber;
+  const mm=v=>(v/100).toFixed(2).replace('.',',')+' мм';
+  byId('reading').textContent=mm(value);
+  const diff=Math.abs(value-2000)-5;
+  byId('sizeResult').textContent=diff<=0?'В пределах допуска от 19,95 до 20,05 мм.':(value>2000?'Выше верхней':'Ниже нижней')+' границы на '+mm(diff)+'. Проверьте размер независимым измерением.';
+}
+byId('cycle').onchange=showCycle;
+byId('diam').oninput=compareSize;
+showCycle();
+compareSize();
