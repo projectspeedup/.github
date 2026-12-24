@@ -8,9 +8,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>ИИ-офис для вашего бизнеса · PROJECT.SPEEDUP</title>
   <link rel="icon" type="image/png" href="cube.png">
-  <link rel="stylesheet" href="style.css?v=flange">
+  <link rel="stylesheet" href="style.css?v=case01">
   <script src="shift-data.js" defer></script>
-  <script src="examples.js?v=flange" defer></script>
+  <script src="examples.js?v=case01" defer></script>
 </head>
 <body>
 <header>
@@ -21,15 +21,47 @@
 </header>
 <main class="wrap">
   <nav aria-label="Ситуации на производстве">
-    <a href="#order" id="go-order" aria-current="page"><span>01</span> Заказ и склад</a>
-    <a href="#stop" id="go-stop"><span>02</span> Простой</a>
-  <a href="#dashboard" id="go-dashboard"><span>03</span> Дашборд руководителя</a>
-  <a href="#plan" id="go-plan"><span>04</span> Планирование производства</a>
-  <a href="#logistics" id="go-logistics"><span>05</span> Производственная логистика</a>
-  <a href="#vision" id="go-vision"><span>06</span> Машинное зрение</a>
+    <a href="#vision" id="go-vision" aria-current="page"><span>01</span> Машинное зрение</a>
+    <a href="#order" id="go-order"><span>02</span> Заказ и склад</a>
+    <a href="#stop" id="go-stop"><span>03</span> Простой</a>
+    <a href="#dashboard" id="go-dashboard"><span>04</span> Дашборд руководителя</a>
+    <a href="#plan" id="go-plan"><span>05</span> Планирование производства</a>
+    <a href="#logistics" id="go-logistics"><span>06</span> Производственная логистика</a>
   </nav>
   <noscript>Для пересчёта включите JavaScript. Описание сценариев есть <a href="https://github.com/projectspeedup">на странице организации</a>.</noscript>
-  <section id="order-example" aria-labelledby="order-title">
+  <section id="vision-example" aria-labelledby="vision-title">
+<h1 id="vision-title">Машинное зрение</h1>
+<p class="intro">Реализованный прототип для металлургии и машиностроения. Выберите участок линии или дефект детали, чтобы разобрать событие.</p>
+<div id="case01" class="panel">
+<div class="headrow"><strong>Прокат арматуры</strong><span>Сверка с PLC / WinCC · тестовые данные</span></div>
+<div class="casegrid" id="mill"><button><img src="line-0.webp" alt="">Печь</button><button><img src="line-1.webp" alt="">Прокатка</button><button><img src="line-2.webp" alt="">Резка</button><button><img src="line-3.webp" alt="">Укладка</button><button><img src="line-4.webp" alt="">Качество</button>
+</div>
+<div class="numbers" id="counters" aria-live="polite"></div>
+<p id="followup"></p>
+<div class="headrow"><strong>Поверхность деталей</strong><span>После мехобработки · иллюстрации</span></div>
+<div class="casegrid" id="surface"><button><span class="sample"></span>Царапина</button><button><span class="sample"></span>Заусенец</button><button><span class="sample"></span>Скол</button><button><span class="sample"></span>Трещина</button>
+</div></div>
+<div class="advice" aria-live="polite"><h2 id="reviewTitle"></h2><p id="reviewInfo"></p>
+<div id="decisions"><button>Передать в ОТК</button><button>Повторить съёмку</button></div>
+<p id="reviewState"></p></div>
+<details class="caseLog"><summary>Журнал решений за сеанс</summary><ol id="events"></ol></details>
+<h2 id="flange">Комплектность сборки фланца</h2>
+<p class="intro">Выберите один из трёх сигналов, чтобы посмотреть, что проверяет контролёр.</p>
+<div class="panel" id="inspection">
+<div class="headrow"><strong>Контроль качества</strong><span>Моделирование · 1 смена</span></div>
+<div class="numbers"><div>Проверено<b>1 200 шт.</b></div><div>Без замечаний<b>1 176 шт.</b></div><div>На проверку<b>24 шт.</b></div><div>Доля сигналов<b>2,0 %</b></div></div>
+<div class="frames">
+<button aria-pressed="true"><span class="shot"><i></i></span>Нет шайбы <b>12</b></button>
+<button aria-pressed="false"><span class="shot"><i></i></span>Сдвиг кольца <b>8</b></button>
+<button aria-pressed="false"><span class="shot"><i></i></span>Нет болта <b>4</b></button>
+</div>
+<div class="split" aria-label="12 пропусков шайбы, 8 смещений кольца, 4 пропуска болта"></div>
+<div class="headrow"><span>Сигналы по типам · 24</span><label><input id="boxes" type="checkbox" checked> Показать разметку</label></div>
+</div>
+<div class="advice" aria-live="polite"><h2 id="defect"></h2><p id="check"></p></div>
+<p class="note">На схемах показан фланец в сборе, области отмечены заранее. Показатели условные. На этапе подготовки к испытаниям предстоит проверить распознавание на реальных изделиях и оценить ложные срабатывания.</p>
+</section>
+  <section hidden id="order-example" aria-labelledby="order-title">
     <h1 id="order-title">Какой объём включить в сменное задание?</h1>
     <p class="intro">Клиент заказал 20 т. Уже отгрузили 8 т. На складе есть 7 т, в работе ещё 3 т. Проверьте, какая часть склада относится к этому заказу.</p>
     <div class="screen" id="order-screen">
@@ -183,23 +215,7 @@
   <button type="button" id="lg-reset">Сбросить расчёт</button>
 </div>
 </section>
-  <section id="vision-example" hidden aria-labelledby="vision-title">
-<h1 id="vision-title">Машинное зрение</h1>
-<p class="intro">Какие изделия передать контролёру? Выберите кадр, чтобы увидеть признак дефекта и следующий шаг проверки.</p>
-<div class="panel" id="inspection">
-<div class="headrow"><strong>Контроль качества</strong><span>Моделирование · 1 смена</span></div>
-<div class="numbers"><div>Проверено<b>1 200 шт.</b></div><div>Без замечаний<b>1 176 шт.</b></div><div>На проверку<b>24 шт.</b></div><div>Доля сигналов<b>2,0 %</b></div></div>
-<div class="frames">
-<button aria-pressed="true"><span class="shot"><i></i></span>Нет шайбы <b>12</b></button>
-<button aria-pressed="false"><span class="shot"><i></i></span>Сдвиг кольца <b>8</b></button>
-<button aria-pressed="false"><span class="shot"><i></i></span>Нет болта <b>4</b></button>
-</div>
-<div class="split" aria-label="12 пропусков шайбы, 8 смещений кольца, 4 пропуска болта"></div>
-<div class="headrow"><span>Сигналы по типам · 24</span><label><input id="boxes" type="checkbox" checked> Показать разметку</label></div>
-</div>
-<div class="advice" aria-live="polite"><h2 id="defect"></h2><p id="check"></p></div>
-<p class="note">На схемах показан фланец в сборе, области отмечены заранее. Показатели условные. На этапе подготовки к испытаниям предстоит проверить распознавание на реальных изделиях и оценить ложные срабатывания.</p>
-</section>
+
   <aside class="contact" aria-labelledby="contact-title">
     <div>
       <h2 id="contact-title">Обсудим вашу задачу за 25 минут</h2>

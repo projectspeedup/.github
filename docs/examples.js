@@ -81,9 +81,9 @@ byId('clear-stop').onclick = () => {
   confirmed = '';
   selectCause();
 };
-const views=['order','stop','dashboard','plan','logistics','vision'];
+const views=['vision','order','stop','dashboard','plan','logistics'];
 function show(){
-  const active=views.includes(location.hash.slice(1))?location.hash.slice(1):'order';
+  const active=views.includes(location.hash.slice(1))?location.hash.slice(1):'vision';
   for(const id of views){
     byId(id+'-example').hidden=id!==active;
     const link=byId('go-'+id);
@@ -91,7 +91,7 @@ function show(){
     else link.removeAttribute('aria-current');
   }
   document.title=byId('go-'+active).textContent.slice(3)+' · PROJECT.SPEEDUP';
-  window.scrollTo(0,0);
+  if(location.hash==='#assembly') byId('flange').scrollIntoView(); else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);
 calculate();
@@ -324,4 +324,43 @@ byId('boxes').onchange=e=>byId('inspection').classList.toggle('plain',!e.target.
   el('parts').onclick = () => { discrete = true; draw(); };
   el('reset').onclick = () => { reset(); draw(); };
   draw();
+})();
+
+// Fictional observations for independent checkpoints, not a material balance.
+(() => {
+ const checkpoints=[
+ [32,32,'заготовки','Выдача из печи за смену. Число выходов совпадает с журналом контроллера.'],
+ [19,20,'проходы','Проверить момент захвата металла валками и отметку датчика за последние 10 минут.'],
+ [124,125,'прутки','Проверить запись последнего реза. Два прутка могли перекрыть друг друга в кадре.'],
+ [10,10,'пачки','За смену на холодильнике зарегистрировано десять готовых пачек.'],
+ [47,48,'изделия','Сверить партию с архивом изображений. Для одного изделия не хватает кадра.']
+ ];
+ function group(selector,initial,draw){
+   const buttons=[...document.querySelectorAll(selector+' button')];
+   buttons.forEach((b,i)=>b.onclick=()=>{
+     buttons.forEach(t=>t.setAttribute('aria-pressed',String(b===t)));
+     draw(i,b.textContent);
+   });
+   buttons[initial].click();
+ }
+ group('#mill',2,i=>{
+   const [a,b,unit,detail]=checkpoints[i];
+   byId('counters').innerHTML=['Камера','Контроллер','Расхождение','Единица учёта'].map((key,k)=>'<div>'+key+'<b>'+[a,b,Math.abs(a-b),unit][k]+'</b></div>').join('');
+   byId('followup').textContent=detail;
+ });
+ const advice=['Проверить глубину следа на плоскости и сравнить её с допуском.','Осмотреть кромку отверстия и проверить, мешает ли выступ сборке.','Сверить повреждённый край с требованиями чертежа.','Передать деталь на дополнительный контроль. Глубину трещины по кадру определить нельзя.'];
+ const history=byId('events');
+ let selected;
+ group('#surface',0,(i,name)=>{
+   selected=name;
+   byId('reviewTitle').textContent=name;
+   byId('reviewInfo').textContent=advice[i];
+   byId('reviewState').textContent='';
+ });
+ document.querySelectorAll('#decisions button').forEach(b=>b.onclick=()=>{
+   const li=document.createElement('li');
+   li.textContent=new Date().toLocaleTimeString('ru-RU')+' · '+selected+' · '+b.textContent;
+   history.prepend(li);
+   byId('reviewState').textContent='В журнале сеанса — '+history.children.length+'. Запись создана только в браузере.';
+ });
 })();

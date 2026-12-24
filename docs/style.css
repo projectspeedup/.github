@@ -280,3 +280,18 @@ nav a,nav a span{font-size:13px;padding:6px 3px;gap:4px}
 }
 
 .actual-key{color:#ff8658}
+
+#case01 .casegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+#case01 #surface{grid-template-columns:repeat(4,1fr)}
+#case01 button{background:#293442;color:white;overflow:hidden;border:2px solid transparent;padding:0 0 9px;font-size:15px}
+#case01 button[aria-pressed=true]{border-color:#ff713f;background:#49291f}
+.casegrid img,.sample{display:block;width:100%;aspect-ratio:1.59;margin-bottom:9px}
+.sample{background:url(surface.webp) 0 0/202% 202%;aspect-ratio:1.5}
+#surface button:nth-child(2) span{background-position:100% 0}
+#surface button:nth-child(3) span{background-position:0 100%}
+#surface button:nth-child(4) span{background-position:100% 100%}
+#counters b{font-size:clamp(21px,3vw,31px)}
+#followup{font-size:16px;color:#dbe4ee;border-bottom:1px solid #394653;padding-bottom:22px;margin-bottom:22px}
+#decisions button{background:#18232f;color:white;margin:14px 8px 8px 0;padding:9px 14px;font-size:15px}
+.caseLog{margin:18px 0 30px}.caseLog summary{cursor:pointer;font-weight:600}
+@media(max-width:680px){#case01 .casegrid,#case01 #surface{grid-template-columns:repeat(2,1fr)}#case01 button{font-size:13px}#case01{padding:12px}#counters b{font-size:19px}}
