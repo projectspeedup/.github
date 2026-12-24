@@ -71,6 +71,13 @@ fieldset label{padding:9px 0}
 .note{font-size:14px;line-height:1.5;color:var(--muted);max-width:850px}
 .actions{margin:25px 0 40px;font-size:16px;flex-wrap:wrap}
 .reset{background:white;padding:8px 0;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.contact{border-top:1px solid var(--hair);padding:28px 0;display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}
+.contact>div:first-child{flex:1 1 380px}
+.contact p{font-size:16px;line-height:1.5;color:var(--muted);max-width:62ch}
+.contact-links{display:grid;justify-items:start;gap:10px;font-size:16px}
+.contact-links .email{background:var(--night);color:white;padding:12px 16px;border-radius:6px;text-decoration:none;overflow-wrap:anywhere}
+.contact-links .email:hover{text-decoration:underline;text-decoration-color:var(--fire);color:white;background:#313941}
+.contact-links a:not(.email){padding:8px 0}
 footer.wrap{color:var(--muted);font-size:14px;padding:24px 0 32px;border-top:1px solid var(--hair);flex-wrap:wrap}
 @media(hover:hover){button:not(:disabled):hover{background:#313941;color:white}a:hover,button.reset:hover{color:var(--accent);background:transparent}}
 @media(max-width:735px){
