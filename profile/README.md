@@ -1,11 +1,5 @@
 [![PROJECT.SPEEDUP — ИИ-офис для вашего бизнеса. Видим, где заказ теряет время.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/cover.png?v=six)](https://github.com/projectspeedup/.github/blob/main/profile/offer.pdf)
 
-## Языки и технологии
-
-**Python** и **SQL** — расчёт показателей смены и анализ выпуска.<br>
-**JavaScript**, **HTML** и **CSS** — интерактивные дашборды и графики.<br>
-**PowerShell** и **Shell** — автоматизация запуска. **Dockerfile** — сборка контейнеров.
-
 [01 Заказ и склад](https://projectspeedup.github.io/.github/#order) · [02 Простои](https://projectspeedup.github.io/.github/#stop) · [03 Дашборд руководителя](https://projectspeedup.github.io/.github/#dashboard) · [04 Планирование](https://projectspeedup.github.io/.github/#plan) · [05 Логистика](https://projectspeedup.github.io/.github/#logistics) · [06 Машинное зрение](https://projectspeedup.github.io/.github/#vision)
 
 ## Клиент ждёт 12 тонн. Почему запускаем только 2?
