@@ -133,12 +133,12 @@ nav a span{display:block}
 .frames button{background:#26313d;border:2px solid transparent;padding:0 0 10px;font-size:16px;color:white;overflow:hidden}
 .frames button[aria-pressed=true]{border-color:#ff713f}
 .frames b{color:#ff9266;margin-left:6px}
-.shot{position:relative;display:block;aspect-ratio:1.18;background:url(inspection.webp) 0 50% /300% auto;margin-bottom:10px}
+.shot{position:relative;display:block;aspect-ratio:1.18;background:url(flange.svg) 0 50% /300% auto;margin-bottom:10px}
 .frames button:nth-child(2) .shot{background-position:50% 50%}
 .frames button:last-child .shot{background-position:100% 50%}
-.shot i{position:absolute;border:2px solid #ff803e;box-shadow:0 0 0 1px #45170080;inset:9% 6% 12% 7%}
-.frames button:nth-child(2) i{inset:21% 28% 21% 28%;border-color:#60e7d5}
-.frames button:last-child i{inset:26% 7% 32% 58%;border-color:#c2b0ff}
+.shot i{position:absolute;border:2px solid #ff803e;box-shadow:0 0 0 1px #45170080;inset:36% 68% 36% 9%}
+.frames button:nth-child(2) i{inset:33% 23% 33% 57%;border-color:#60e7d5}
+.frames button:last-child i{inset:36% 9% 36% 68%;border-color:#c2b0ff}
 .plain i{display:none}
 .split{height:8px;margin:24px 0 12px;border-radius:5px;background:linear-gradient(to right,#ff803e 50%,#60e7d5 50% 83.333%,#c2b0ff 83.333%)}
 #boxes{accent-color:#ff713f}
