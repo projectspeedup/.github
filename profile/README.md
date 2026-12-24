@@ -1,17 +1,17 @@
 [![PROJECT.SPEEDUP — ИИ-офис для вашего бизнеса. Видим, где заказ теряет время.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/cover.png?v=arrows2412)](https://github.com/projectspeedup/.github/blob/main/profile/offer.pdf)
 
-[01 Машинное зрение](https://projectspeedup.github.io/.github/#vision) · [02 Заказ и склад](https://projectspeedup.github.io/.github/#order) · [03 Простои](https://projectspeedup.github.io/.github/#stop) · [04 Дашборд руководителя](https://projectspeedup.github.io/.github/#dashboard) · [05 Планирование](https://projectspeedup.github.io/.github/#plan) · [06 Логистика](https://projectspeedup.github.io/.github/#logistics)
+[01 Машинное зрение](https://projectspeedup.github.io/.github/?v=d325417#vision) · [02 Заказ и склад](https://projectspeedup.github.io/.github/?v=d325417#order) · [03 Простои](https://projectspeedup.github.io/.github/?v=d325417#stop) · [04 Дашборд руководителя](https://projectspeedup.github.io/.github/?v=d325417#dashboard) · [05 Планирование](https://projectspeedup.github.io/.github/?v=d325417#plan) · [06 Логистика](https://projectspeedup.github.io/.github/?v=d325417#logistics)
 
-[![Машинное зрение в машиностроении. Контроль качества продукции и производственных операций](https://raw.githubusercontent.com/projectspeedup/.github/main/docs/machine.webp)](https://projectspeedup.github.io/.github/#vision)
+[![Машинное зрение в машиностроении. Контроль качества продукции и производственных операций](https://raw.githubusercontent.com/projectspeedup/.github/main/docs/machine.webp)](https://projectspeedup.github.io/.github/?v=d325417#vision)
 
-**[Открыть интерактивный прототип →](https://projectspeedup.github.io/.github/#vision)**
+**[Открыть интерактивный прототип →](https://projectspeedup.github.io/.github/?v=d325417#vision)**
 
 В одном интерфейсе собрали четыре задачи контроля. Выберите, что проверить.
 
-- [Поверхность деталей](https://projectspeedup.github.io/.github/#surface-check) — рассмотреть царапину, заусенец, скол или трещину и записать решение контролёра.
-- [Комплектность сборки](https://projectspeedup.github.io/.github/#assembly) — проверить крепёж и положение уплотнения на фланце.
-- [Последовательность операций](https://projectspeedup.github.io/.github/#sequence) — найти пропущенное подтверждение закрепления заготовки.
-- [Геометрия и размеры](https://projectspeedup.github.io/.github/#geometry) — сравнить диаметр отверстия с границами допуска.
+- [Поверхность деталей](https://projectspeedup.github.io/.github/?v=d325417#surface-check) — рассмотреть царапину, заусенец, скол или трещину и записать решение контролёра.
+- [Комплектность сборки](https://projectspeedup.github.io/.github/?v=d325417#assembly) — проверить крепёж и положение уплотнения на фланце.
+- [Последовательность операций](https://projectspeedup.github.io/.github/?v=d325417#sequence) — найти пропущенное подтверждение закрепления заготовки.
+- [Геометрия и размеры](https://projectspeedup.github.io/.github/?v=d325417#geometry) — сравнить диаметр отверстия с границами допуска.
 
 В прототипе использованы иллюстрации и тестовые данные.
 
@@ -29,9 +29,9 @@
 
 По договору нужно поставить 20 т. Клиент уже получил 8 т. На схеме видно, какая часть заказа готова, какая в работе и сколько добавить в план. Одно деление — одна тонна.
 
-[![Из 20 т отгрузили 8 т, на складе под заказ 7 т, в работе 3 т. Дополнительно запустить 2 т.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/order-demo.png?v=six)](https://projectspeedup.github.io/.github/#order)
+[![Из 20 т отгрузили 8 т, на складе под заказ 7 т, в работе 3 т. Дополнительно запустить 2 т.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/order-demo.png?v=six)](https://projectspeedup.github.io/.github/?v=d325417#order)
 
-**[Изменить резерв склада →](https://projectspeedup.github.io/.github/#order)** Попробуйте выделить 2 т другому клиенту. Затем отметьте, что склад ещё не подтвердил резерв.
+**[Изменить резерв склада →](https://projectspeedup.github.io/.github/?v=d325417#order)** Попробуйте выделить 2 т другому клиенту. Затем отметьте, что склад ещё не подтвердил резерв.
 
 <details>
 <summary>Как изменится задание и когда расчёт нужно остановить?</summary>
@@ -48,24 +48,24 @@
 
 Оборудование остановилось в 10:14 и снова заработало в 10:32. Система фиксирует время остановки, мастер указывает причину. От неё зависит, что проверить дальше.
 
-[![На графике отмечена остановка оборудования с 10:14 до 10:32.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/stop-demo.png?v=six)](https://projectspeedup.github.io/.github/#stop)
+[![На графике отмечена остановка оборудования с 10:14 до 10:32.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/stop-demo.png?v=six)](https://projectspeedup.github.io/.github/?v=d325417#stop)
 
-**[Выбрать причину простоя →](https://projectspeedup.github.io/.github/#stop)** Если ждали материалы, диспетчер проверит время их подачи. Если шла переналадка, мастер сравнит её длительность с планом.
+**[Выбрать причину простоя →](https://projectspeedup.github.io/.github/?v=d325417#stop)** Если ждали материалы, диспетчер проверит время их подачи. Если шла переналадка, мастер сравнит её длительность с планом.
 
 ### 04 · Дашборд руководителя
 
-В первую смену выпустили **44 т из 48 т**. Оборудование простаивало 34 минуты. [Сравните смены](https://projectspeedup.github.io/.github/#dashboard) по графику выпуска и проверьте, когда началось отставание.
+В первую смену выпустили **44 т из 48 т**. Оборудование простаивало 34 минуты. [Сравните смены](https://projectspeedup.github.io/.github/?v=d325417#dashboard) по графику выпуска и проверьте, когда началось отставание.
 
 ### 05 · Планирование производства
 
-Три заказа на одном участке лазерной резки. Если начать с пластин, партия косынок опоздает на 90 минут. [Измените очередь заказов](https://projectspeedup.github.io/.github/#plan) и проверьте, какой запас времени останется до сдачи.
+Три заказа на одном участке лазерной резки. Если начать с пластин, партия косынок опоздает на 90 минут. [Измените очередь заказов](https://projectspeedup.github.io/.github/?v=d325417#plan) и проверьте, какой запас времени останется до сдачи.
 
 ### 06 · Производственная логистика
 
 - **Передельное производство.** Из партии калиброванного проката в 24 т на склад поступило 10 т. Где находятся остальные 14 т?
 - **Дискретное производство.** Для сборки 12 узлов нужны корпуса, валы, втулки и болты. Каких деталей не хватает?
 
-[Посмотреть движение по участкам и изменить поставку →](https://projectspeedup.github.io/.github/#logistics)
+[Посмотреть движение по участкам и изменить поставку →](https://projectspeedup.github.io/.github/?v=d325417#logistics)
 
 ### Что получает руководитель перед сменой
 
