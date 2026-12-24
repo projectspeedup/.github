@@ -1,6 +1,6 @@
 [![PROJECT.SPEEDUP — ИИ-офис для вашего бизнеса. Видим, где заказ теряет время.](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/cover.png?v=arrows2412)](https://github.com/projectspeedup/.github/blob/main/profile/offer.pdf)
 
-[01 Машинное зрение](https://projectspeedup.github.io/.github/?v=d325417#vision) · [02 Заказ и склад](https://projectspeedup.github.io/.github/?v=d325417#order) · [03 Простои](https://projectspeedup.github.io/.github/?v=d325417#stop) · [04 Дашборд руководителя](https://projectspeedup.github.io/.github/?v=d325417#dashboard) · [05 Планирование](https://projectspeedup.github.io/.github/?v=d325417#plan) · [06 Логистика](https://projectspeedup.github.io/.github/?v=d325417#logistics)
+[01 Машинное зрение](https://projectspeedup.github.io/.github/?v=d325417#vision) · [02 Заказ и склад](https://projectspeedup.github.io/.github/?v=d325417#order) · [03 Простои](https://projectspeedup.github.io/.github/?v=d325417#stop) · [04 Дашборд руководителя](https://projectspeedup.github.io/.github/?v=d325417#dashboard) · [05 Планирование](https://projectspeedup.github.io/.github/?v=d325417#plan) · [06 Логистика](https://projectspeedup.github.io/.github/?v=d325417#logistics) · [07 Стан в 3D](https://projectspeedup.github.io/.github/mill/)
 
 [![Машинное зрение в машиностроении. Контроль качества продукции и производственных операций](https://raw.githubusercontent.com/projectspeedup/.github/main/docs/machine.webp)](https://projectspeedup.github.io/.github/?v=d325417#vision)
 
@@ -66,6 +66,14 @@
 - **Дискретное производство.** Для сборки 12 узлов нужны корпуса, валы, втулки и болты. Каких деталей не хватает?
 
 [Посмотреть движение по участкам и изменить поставку →](https://projectspeedup.github.io/.github/?v=d325417#logistics)
+
+### 07 · 3D-модель прокатного стана
+
+Как заготовка проходит от печи до упаковки? В модели можно проследить весь путь металла, остановить показ и приблизить любой из **62 узлов**.
+
+[![Клеть ТРИО и её привод. Открыть интерактивную 3D-модель стана](https://raw.githubusercontent.com/projectspeedup/.github/main/profile/assets/mill.webp)](https://projectspeedup.github.io/.github/mill/)
+
+**[Открыть стан в 3D →](https://projectspeedup.github.io/.github/mill/)** Нажмите «Работа стана», затем «Пуск». Чтобы рассмотреть, как заготовка проходит между валками, выберите режим «ТРИО крупно · два прохода» и снова нажмите «Пуск».
 
 ### Что получает руководитель перед сменой
 

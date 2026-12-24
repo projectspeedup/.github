@@ -315,3 +315,6 @@ nav a,nav a span{font-size:13px;padding:6px 3px;gap:4px}
 .ticks{display:flex;justify-content:space-between;font-size:13px}
 .machineBlock,#case01,#assembly{scroll-margin-top:18px}
 @media(max-width:760px){.machineHero{display:block}.machinePhoto{aspect-ratio:1.1;background-size:214.8% auto;background-position:right center}.machineText{padding:22px 16px}.machineText h1{margin:21px 0}.machineText a{font-size:15px;padding:4px 0}.machineKicker{font-size:10px}#steps{grid-template-columns:1fr 1fr;font-size:14px}}
+nav .mill-link{grid-column:1/-1;min-height:40px}
+nav .mill-link::after{content:"";width:7px;height:7px;margin:0 10px 0 auto;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+nav .mill-link:hover,nav .mill-link:focus-visible{color:var(--accent);background:#fff0e9}
