@@ -3,32 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Два учебных примера PROJECT.SPEEDUP. Сверьте заказ со складом и разберите остановку прокатного стана.">
+  <meta name="description" content="PROJECT.SPEEDUP. Шесть сценариев для производства от сверки заказа до контроля качества.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Учебная смена · PROJECT.SPEEDUP</title>
+  <title>ИИ-офис для вашего бизнеса · PROJECT.SPEEDUP</title>
   <link rel="icon" type="image/png" href="cube.png">
-  <link rel="stylesheet" href="style.css?v=contact">
-  <script src="examples.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=six">
+  <script src="shift-data.js" defer></script>
+  <script src="examples.js?v=six" defer></script>
 </head>
 <body>
 <header>
   <div class="wrap top">
     <a class="brand" href="https://github.com/projectspeedup" aria-label="Открыть профиль PROJECT.SPEEDUP на GitHub"><img src="brand.svg" alt="PROJECT.SPEEDUP" width="204" height="54"></a>
-    <span>Учебная смена</span>
+    <span>ИИ-офис для вашего бизнеса</span>
   </div>
 </header>
 <main class="wrap">
-  <nav aria-label="Учебные ситуации">
+  <nav aria-label="Ситуации на производстве">
     <a href="#order" id="go-order" aria-current="page"><span>01</span> Заказ и склад</a>
-    <a href="#stop" id="go-stop"><span>02</span> Простой стана</a>
+    <a href="#stop" id="go-stop"><span>02</span> Простой</a>
+  <a href="#dashboard" id="go-dashboard"><span>03</span> Дашборд руководителя</a>
+  <a href="#plan" id="go-plan"><span>04</span> Планирование производства</a>
+  <a href="#logistics" id="go-logistics"><span>05</span> Производственная логистика</a>
+  <a href="#vision" id="go-vision"><span>06</span> Машинное зрение</a>
   </nav>
-  <noscript>Для пересчёта включите JavaScript. Описание обоих примеров есть <a href="https://github.com/projectspeedup">на странице организации</a>.</noscript>
+  <noscript>Для пересчёта включите JavaScript. Описание сценариев есть <a href="https://github.com/projectspeedup">на странице организации</a>.</noscript>
   <section id="order-example" aria-labelledby="order-title">
-    <h1 id="order-title">Сколько тонн добавить в план?</h1>
+    <h1 id="order-title">Какой объём включить в сменное задание?</h1>
     <p class="intro">Клиент заказал 20 т. Уже отгрузили 8 т. На складе есть 7 т, в работе ещё 3 т. Проверьте, какая часть склада относится к этому заказу.</p>
     <div class="screen" id="order-screen">
-      <div class="caption"><strong>Заказ У-017 <span class="dim">·</span> Круг 18 мм</strong><span class="mode">Учебный пример</span></div>
+      <div class="caption"><strong>Заказ У-017 <span class="dim">·</span> Круг 18 мм</strong></div>
       <div class="figures" aria-live="polite" aria-atomic="true">
         <div><div class="metric">Отгрузить</div><b>12 т</b></div>
         <div><div class="metric">Изготовить</div><b id="make">5 т</b></div>
@@ -62,13 +67,13 @@
       </div>
     </div>
     <p class="note">Одна позиция, вес в готовой продукции. Склад и выпуск в работе не пересекаются. Для примера выход годного принят за 100%. Перед запуском мастер проверяет фактический выход и наличие партий в пути.</p>
-    <div class="actions"><button class="reset" id="clear-order">Сбросить пример</button><a href="#stop">Разобрать простой стана →</a></div>
+    <div class="actions"><button class="reset" id="clear-order">Сбросить пример</button><a href="#stop">Разобрать простой оборудования →</a></div>
   </section>
   <section id="stop-example" aria-labelledby="stop-title" hidden>
-    <h1 id="stop-title">Почему стан стоял 18 минут?</h1>
-    <p class="intro">По сигналу оборудования видны начало и конец остановки. Мастер уточняет причину с телефона или планшета. Попробуйте сделать это за него на учебном примере.</p>
+    <h1 id="stop-title">Почему оборудование простаивало 18 минут?</h1>
+    <p class="intro">Система зафиксировала остановку с 10:14 до 10:32. Мастер указывает причину с телефона или планшета. Выберите причину, чтобы увидеть, что проверить дальше.</p>
     <div class="screen" id="stop-screen">
-      <div class="caption"><strong>Прокатный стан <span class="dim">·</span> Смена 1</strong><span class="mode">Учебный пример</span></div>
+      <div class="caption"><strong>Участок 1 <span class="dim">·</span> Смена 1</strong></div>
       <div class="figures">
         <div><div class="metric">Остановка</div><b>10:14</b></div>
         <div><div class="metric">Пуск</div><b>10:32</b></div>
@@ -86,13 +91,13 @@
     <div class="controls second">
       <div>
         <h2>Выберите причину остановки</h2>
-        <p>Попробуйте разные причины и сравните действия после записи. При обновлении страницы учебный журнал очистится.</p>
+        <p>Сравните подсказки для разных причин. При обновлении страницы журнал очистится.</p>
         <fieldset><legend>Причина остановки</legend>
-          <label><input type="radio" name="cause" value="Ожидание заготовки">Ожидание заготовки</label>
+          <label><input type="radio" name="cause" value="Ожидание материалов">Ожидание материалов</label>
           <label><input type="radio" name="cause" value="Переналадка">Переналадка</label>
           <label><input type="radio" name="cause" value="Осмотр оборудования">Осмотр оборудования</label>
         </fieldset>
-        <button class="save" id="record" disabled>Внести в учебный журнал</button>
+        <button class="save" id="record" disabled>Внести в журнал смены</button>
       </div>
       <div class="response" aria-live="polite" aria-atomic="true">
         <div class="tag">Журнал смены</div>
@@ -104,6 +109,97 @@
     <p class="note">18 минут простоя не означают, что отгрузка опоздает на 18 минут. Для оценки задержки нужны сменное задание, остаток по заказу и доступное время до отгрузки.</p>
     <div class="actions"><button class="reset" id="clear-stop">Сбросить пример</button><a href="#order">Сверить заказ и склад →</a></div>
   </section>
+  <section id="dashboard-example" hidden aria-labelledby="dashboard-title">
+<h1 id="dashboard-title">Дашборд руководителя</h1><p class="intro">Как менялся выпуск по часам и сколько времени заняли остановки? Сравните две смены.</p>
+<div class="panel">
+<div class="headrow"><strong>Выпуск с начала смены, т</strong><select id="shift" aria-label="Смена"><option value="1">Смена 1 · 08–16</option><option value="2">Смена 2 · 16–24</option></select></div>
+<div class="numbers" id="stats"></div>
+<div id="plot"></div>
+<div class="headrow"><span>┄ План　 <b class="actual-key">━ Факт</b></span><span>Время, ч</span></div></div>
+<div class="advice" aria-live="polite"><h2 id="gap"></h2><p id="causes"></p></div>
+</section>
+  <section id="plan-example" hidden aria-labelledby="plan-title">
+<h1 id="plan-title">Какой заказ поставить первым?</h1>
+<p class="intro">На одном станке нужно вырезать три партии деталей. Сравните две очереди и проверьте, как задержка запуска повлияет на сроки.</p>
+<div class="pl-setup">
+  <div class="pl-choices" role="group" aria-label="Порядок выполнения заказов">
+    <button type="button" data-pl-order="base" aria-pressed="true">Исходный план</button>
+    <button type="button" data-pl-order="due" aria-pressed="false">По сроку сдачи</button>
+  </div>
+  <label class="pl-delay">Задержка запуска
+    <select id="pl-delay">
+      <option value="0">Без задержки</option>
+      <option value="30">30 минут</option>
+      <option value="60">60 минут</option>
+      <option value="90">90 минут</option>
+    </select>
+  </label>
+</div>
+<figure class="pl-chart" aria-labelledby="pl-caption">
+  <figcaption id="pl-caption"><strong>Лазерная резка</strong><span>Смена 08:00–16:00</span></figcaption>
+  <div class="pl-metrics">
+    <div>В срок<strong id="pl-ontime">2 из 3</strong></div>
+    <div>Конец работ<strong id="pl-finish">14:30</strong></div>
+    <div>Макс. задержка<strong id="pl-late">90 мин</strong></div>
+  </div>
+  <div class="pl-axis" aria-hidden="true"><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span></div>
+  <ol id="pl-rows" aria-label="График выполнения заказов"></ol>
+  <div class="pl-key" aria-hidden="true"><span>В пределах срока</span><span>После срока</span><span>Срок сдачи</span><span id="pl-paused" hidden>Задержка запуска</span></div>
+</figure>
+<div class="pl-advice" aria-live="polite" aria-atomic="true">
+  <h2 id="pl-decision">Как изменить план</h2>
+  <p id="pl-explain"></p>
+</div>
+<p class="pl-note">Длительность каждой операции учитывает наладку. Все материалы на участке. Срок сдачи означает готовность партии после резки.</p>
+</section>
+  <section id="logistics-example" hidden aria-labelledby="logistics-title">
+<h1 id="logistics-title">Что задерживает выпуск?</h1>
+<p class="intro">Проследите путь проката по участкам или проверьте, хватит ли деталей для сборки. Выполните действие диспетчера и посмотрите, где изменится остаток.</p>
+<div class="lg-switch" role="group" aria-label="Тип производства">
+  <button type="button" aria-pressed="true" id="lg-flow">Передельное</button>
+  <button type="button" aria-pressed="false" id="lg-parts">Дискретное</button>
+</div>
+<div class="lg-panel">
+  <div class="lg-summary">
+    <div>
+      <div id="lg-product">Калиброванный прокат</div>
+      <div class="lg-metric"><strong id="lg-count">10</strong> <span id="lg-goal">из 24 т на складе</span></div>
+    </div>
+    <p id="lg-short">В цехе осталось 14 т</p>
+  </div>
+  <div id="lg-scale" class="lg-grid" aria-hidden="true"></div>
+  <ol id="lg-rows" aria-label="Остатки по участкам"></ol>
+  <p id="lg-key"></p>
+</div>
+<div class="lg-decision">
+  <div aria-live="polite" aria-atomic="true">
+    <h2 id="lg-issue"></h2>
+    <p id="lg-instruction"></p>
+  </div>
+  <button type="button" id="lg-action"></button>
+</div>
+<div class="lg-foot">
+  <p id="lg-assumption"></p>
+  <button type="button" id="lg-reset">Сбросить расчёт</button>
+</div>
+</section>
+  <section id="vision-example" hidden aria-labelledby="vision-title">
+<h1 id="vision-title">Машинное зрение</h1>
+<p class="intro">Какие изделия передать контролёру? Выберите кадр, чтобы увидеть признак дефекта и следующий шаг проверки.</p>
+<div class="panel" id="inspection">
+<div class="headrow"><strong>Контроль качества</strong><span>Моделирование · 1 смена</span></div>
+<div class="numbers"><div>Проверено<b>1 200 шт.</b></div><div>Без замечаний<b>1 176 шт.</b></div><div>На проверку<b>24 шт.</b></div><div>Доля сигналов<b>2,0 %</b></div></div>
+<div class="frames">
+<button aria-pressed="true"><span class="shot"><i></i></span>Царапина <b>12</b></button>
+<button aria-pressed="false"><span class="shot"><i></i></span>Вмятина <b>8</b></button>
+<button aria-pressed="false"><span class="shot"><i></i></span>Нет болта <b>4</b></button>
+</div>
+<div class="split" aria-label="12 царапин, 8 вмятин, 4 пропуска болта"></div>
+<div class="headrow"><span>Сигналы по типам · 24</span><label><input id="boxes" type="checkbox" checked> Показать разметку</label></div>
+</div>
+<div class="advice" aria-live="polite"><h2 id="defect"></h2><p id="check"></p></div>
+<p class="note">Кадры синтетические, области отмечены заранее. Показатели условные. На этапе подготовки к испытаниям предстоит проверить распознавание на реальных изделиях и оценить ложные срабатывания.</p>
+</section>
   <aside class="contact" aria-labelledby="contact-title">
     <div>
       <h2 id="contact-title">Обсудим вашу задачу за 25 минут</h2>
